@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: attendance-tracker
+    env: php
+    buildCommand: ""
+    startCommand: php -S 0.0.0.0:$PORT
+    envVars:
+      - key: PHP_VERSION
+        value: 8.2
+    healthCheckPath: /
+    
+databases:
+  - name: attendance-db
+    databaseName: attendance_db
+    user: attendance_user
+    plan: free
+
